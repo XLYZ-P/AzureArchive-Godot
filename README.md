@@ -1,6 +1,6 @@
 # AzureArchive · Godot 复刻
 
-**v0.0.1a**　·　Godot 4.7 纯 GDScript　·　Windows / Android 可运行
+**v0.0.1a**　·　Godot 4.7 纯 GDScript　·　MIT License　·　Windows / Android 可运行
 
 用 Godot 4 复刻 [AzureArchive](https://aadoc.foxxlight.top/)（AA，《蔚蓝档案》非官方剧情编辑器 + 播放器），
 完整支持 AA 的 **项目文件格式 `.aap`** 与 **资源包 / 自定义资源格式**；附带可视化节点编辑器、剧情播放器、
@@ -85,7 +85,8 @@ AA 官方资源包转换工具与 5 篇逆向格式规范。
 - Windows：`AzureArchiveGodot.exe` — 双击即玩，无需安装
 - Android：`AzureArchive-Godot.apk` — 允许未知来源后安装
 
-首次启动会创建数据目录（见下）。点「**载入内置示例工程**」可立刻用真实 AA 剧本体验播放器与编辑器。
+首次启动会创建数据目录（见下）。点「**载入内置示例工程**（内置为合成演示工程）」可立刻体验播放器与编辑器；
+想用真实 AA 剧本，运行 `python3 scripts/fetch_fixtures.py` 后导入 `.aap`。
 
 ### 方式 B：从源码运行
 
@@ -141,7 +142,8 @@ bash scripts/build_all.sh        # Windows exe + Android APK + Linux 验证版
 bash scripts/test.sh        # headless 全量测试
 ```
 
-当前：**11 个用例全绿 / 1471 断言 / 0 失败**，覆盖真实 `.aap` round-trip（字段顺序 + 未知字段 + null + 精度）、
+当前：**11 个用例全绿 / 1471 断言 / 0 失败**（真实 `.aap` 样本因版权不入库，`scripts/test.sh` 首次运行会自动用
+`scripts/fetch_fixtures.py` 拉取并按 sha256 校验），覆盖真实 `.aap` round-trip（字段顺序 + 未知字段 + null + 精度）、
 `.aap` 编译、指令与内联标记、资源覆盖优先级、播放器全片播放、编辑器新建→连线→保存→重载、目录界面用户路径集成。
 
 ---
@@ -177,6 +179,12 @@ scripts/               # 构建 / 测试 / class 缓存 / 截图脚本
 - Spine 骨骼动画运行时未接入：支持静态帧 / atlas 与 PNG 立绘，接口已预留
 - 官方资源的特殊过渡 / 粒子类 bgEffect 用近似实现；UI_FX prefab 不复刻
 - AA 1.0 的 AUTO 选项等未公开字段：未知字段原样保留但不参与播放
+
+## 许可
+
+- 本仓库原创代码与文档：**MIT**，见 [LICENSE](LICENSE)
+- 第三方内容（AA 官方文档、真实 `.aap` 样本、HaloCue 片段、文泉驿字体）：按各自许可处理，见 [NOTICE.md](NOTICE.md)
+- 真实 `.aap` 样本与官方文档转储**不随仓库分发**：`.gitignore` 排除，需要时用 `scripts/fetch_fixtures.py` 自行拉取
 
 ## 致谢
 

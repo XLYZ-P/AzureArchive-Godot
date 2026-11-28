@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-14T05:57:24",
+  "timestamp": "2026-11-28T06:39:34",
   "godot": "4.7.2-stable (official)",
   "case_filter": [],
   "summary": {
@@ -19,7 +19,7 @@
       "failures": [],
       "pending": [],
       "skip": [],
-      "duration_ms": 288
+      "duration_ms": 88
     },
     {
       "name": "class_cache",
@@ -28,7 +28,7 @@
       "failures": [],
       "pending": [],
       "skip": [],
-      "duration_ms": 9207
+      "duration_ms": 2308
     },
     {
       "name": "xxhash",
@@ -37,7 +37,7 @@
       "failures": [],
       "pending": [],
       "skip": [],
-      "duration_ms": 224
+      "duration_ms": 69
     },
     {
       "name": "aap_roundtrip",
@@ -46,7 +46,7 @@
       "failures": [],
       "pending": [],
       "skip": [],
-      "duration_ms": 17773
+      "duration_ms": 4415
     },
     {
       "name": "commands",
@@ -55,7 +55,7 @@
       "failures": [],
       "pending": [],
       "skip": [],
-      "duration_ms": 298
+      "duration_ms": 90
     },
     {
       "name": "core_extras",
@@ -64,7 +64,7 @@
       "failures": [],
       "pending": [],
       "skip": [],
-      "duration_ms": 1379
+      "duration_ms": 423
     },
     {
       "name": "synth_fixtures",
@@ -73,7 +73,7 @@
       "failures": [],
       "pending": [],
       "skip": [],
-      "duration_ms": 383
+      "duration_ms": 159
     },
     {
       "name": "resources",
@@ -82,7 +82,7 @@
       "failures": [],
       "pending": [],
       "skip": [],
-      "duration_ms": 3560
+      "duration_ms": 1235
     },
     {
       "name": "player_smoke",
@@ -91,7 +91,7 @@
       "failures": [],
       "pending": [],
       "skip": [],
-      "duration_ms": 2266
+      "duration_ms": 994
     },
     {
       "name": "editor_smoke",
@@ -100,7 +100,7 @@
       "failures": [],
       "pending": [],
       "skip": [],
-      "duration_ms": 11402
+      "duration_ms": 7914
     },
     {
       "name": "main_integration",
@@ -109,7 +109,7 @@
       "failures": [],
       "pending": [],
       "skip": [],
-      "duration_ms": 11718
+      "duration_ms": 4054
     }
   ]
 }

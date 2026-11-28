@@ -26,26 +26,28 @@ def should_skip(rel: str) -> bool:
     return False
 
 
+def tracked_files():
+    """只打包 git 跟踪的文件（自动排除 .gitignore 里的第三方样本/构建产物）。"""
+    import subprocess
+    out = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
+    return [f for f in out.decode("utf-8").split("\0") if f]
+
+
 def main() -> int:
     os.makedirs(OUT_DIR, exist_ok=True)
     count = 0
     total = 0
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        for dirpath, dirnames, filenames in os.walk(ROOT):
-            dirnames[:] = sorted(d for d in dirnames if d not in EXCLUDE_DIRS)
-            for fn in sorted(filenames):
-                if fn in EXCLUDE_FILES:
-                    continue
-                p = os.path.join(dirpath, fn)
-                rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
-                if should_skip(rel):
-                    continue
-                try:
-                    zf.write(p, rel)
-                    count += 1
-                    total += os.path.getsize(p)
-                except OSError as e:
-                    print(f"  skip {rel}: {e}")
+        for rel in tracked_files():
+            p = os.path.join(ROOT, rel)
+            if not os.path.isfile(p) or should_skip(rel):
+                continue
+            try:
+                zf.write(p, rel)
+                count += 1
+                total += os.path.getsize(p)
+            except OSError as e:
+                print(f"  skip {rel}: {e}")
     print(f"[package] {count} 个文件，原始大小 {total/1048576:.1f} MB")
     print(f"[package] -> {ZIP} ({os.path.getsize(ZIP)/1048576:.1f} MB)")
     return 0

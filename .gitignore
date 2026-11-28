@@ -6,3 +6,10 @@ __pycache__/
 shots/
 tests/last_result.json
 build/
+
+# 第三方真实 .aap 样本（粉丝作品，不入库；开发/测试用 scripts/fetch_fixtures.py 拉取）
+fixtures/aap/*.aap
+fixtures/aap/*.manifest.json
+fixtures/aap/*.voices.txt
+# AA 官方文档文字转储（版权归 AA 官方，不入库）
+research/aa-docs/

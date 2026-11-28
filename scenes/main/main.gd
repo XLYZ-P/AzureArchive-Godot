@@ -440,31 +440,20 @@ func _on_import() -> void:
 
 ## 把内置真实样本工程复制到数据目录，方便没有 .aap 的用户立刻体验
 func _on_load_samples() -> void:
+	# 内置示例为合成工程（真实 AA 样本因版权不入库、也不打进 EXE/APK；
+	# 需要真实样本时运行 scripts/fetch_fixtures.py 后手动导入）
 	var projects_dir := str(_call_res("join_root", ["projects"]))
 	DirAccess.make_dir_recursive_absolute(projects_dir)
 	var samples := {
-		"res://fixtures/aap/sample_kei_01.aap": "示例-Kei初遇.aap",
-		"res://fixtures/aap/sample_kei_02_multi_branch.aap": "示例-多分支.aap",
-		"res://fixtures/aap/sample_keiend_03_ending.aap": "示例-Ending.aap",
+		"res://fixtures/synth/smoke.aap": "示例-完整演示.aap",
+		"res://fixtures/synth/smoke_fast.aap": "示例-快速演示.aap",
 	}
 	var copied := 0
 	for src in samples:
 		if not FileAccess.file_exists(src):
 			continue
-		var dst := projects_dir.path_join(str(samples[src]))
-		var err := DirAccess.copy_absolute(src, dst)
-		if err == OK:
+		if DirAccess.copy_absolute(src, projects_dir.path_join(str(samples[src]))) == OK:
 			copied += 1
-			# 同名自定义资源文件夹（manifest / voices）
-			var src_dir: String = src.get_basename()
-			var src_manifest: String = src_dir + ".manifest.json"
-			if FileAccess.file_exists(src_manifest):
-				var local_dir := projects_dir.path_join(str(samples[src]).get_basename())
-				DirAccess.make_dir_recursive_absolute(local_dir)
-				DirAccess.copy_absolute(src_manifest, local_dir.path_join("manifest.json"))
-				var voices_src: String = src_dir + ".voices.txt"
-				if FileAccess.file_exists(voices_src):
-					DirAccess.copy_absolute(voices_src, local_dir.path_join("voices.txt"))
 	status.text = "已载入内置示例工程 %d 个到 %s" % [copied, projects_dir]
 	refresh()
 

@@ -1,3 +1,7 @@
+> ⚠️ **本目录的真实样本不随仓库分发**（第三方粉丝作品，未授予再分发许可）。
+> 克隆仓库后需要运行 `python3 scripts/fetch_fixtures.py` 自行拉取（脚本按 `SOURCES.sha256` 校验）；
+> 不拉取时，公共测试里依赖真实样本的用例会失败，合成夹具 `fixtures/synth/` 不受影响。
+
 # fixtures/aap 真实样本来源与校验
 
 全部样本来自 GitHub 公开仓库 **systemannounce/BA_AAedit**（`main` 分支），

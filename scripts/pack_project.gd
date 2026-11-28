@@ -1,10 +1,10 @@
 extends SceneTree
 ## 用 Godot 内置 PCKPacker 打包游戏 PCK（不依赖 editor/--export，本机 --export 会崩）。
 ## 用法： godot --headless --path . --script scripts/pack_project.gd -- --out=/path/game.pck
-## 包含：project.godot、.godot/global_script_class_cache.cfg、addons/、scenes/、assets/、fixtures/aap/、README.md
+## 包含：project.godot、.godot/global_script_class_cache.cfg、addons/、scenes/、assets/、fixtures/synth/、README.md
 ## 不含：.git/.godot 其他内容/shots/build/research/tests/tools/scripts/docs/fixtures 其他
 
-const INCLUDE_DIRS := ["addons", "scenes", "assets", "fixtures/aap"]
+const INCLUDE_DIRS := ["addons", "scenes", "assets", "fixtures/synth"]
 const INCLUDE_FILES := ["project.godot", ".godot/global_script_class_cache.cfg", "README.md"]
 
 func _initialize() -> void:
