@@ -26,6 +26,7 @@ KEYSTORE = os.path.join(BUILD, "aa-release.keystore")
 KS_PASS, KS_ALIAS = "azurearchive", "azurearchive"
 NEW_PKG = "com.nextarchive.alll"
 APP_NAME = "AzureArchive Godot"
+VERSION_NAME = "0.0.1a"
 
 ICON_BG = (16, 35, 63, 255)
 ICON_FG = (127, 212, 255, 255)
@@ -205,6 +206,9 @@ def patch_axml_manifest(d: bytes) -> bytes:
     for i, s in enumerate(strings):
         if s == "com.godot.game":
             strings[i] = NEW_PKG
+            changed += 1
+        elif s == "1.0":
+            strings[i] = VERSION_NAME
             changed += 1
     print(f"[android] AXML 字符串池 {len(strings)} 条，替换 package 名称 {changed} 处")
     new_pool = build_pool(strings, utf8)
